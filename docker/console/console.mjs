@@ -58,9 +58,12 @@ for (const b of a.base) {
 }
 const PORT = +a.port, MAX = 4, IDLE = 30 * 60e3, LINE = 64 * 1024, WAIT = 20e3, QUIET = 60;
 // the pages that may type: the live site, the course's own worker by its exact host (r784: never a *.workers.dev pattern,
-// which any Cloudflare account can serve), and a checkout served on this machine (any port)
+// which any Cloudflare account can serve), and a checkout served on this machine (any port). mongodb-en-visuel r1249: also
+// http://<one name>.localhost:<port>, the form Atelier's lab frame serves a checkout from (p8803.localhost:8770): Chrome and
+// Firefox send every *.localhost to the loopback themselves, never to DNS, so only this machine serves it; Safari, which
+// may ask DNS, cannot reach this bridge from a page at all (the capsules tell its users). One label only, http only.
 const SITES = new Set(['https://simonbedardprog.com', 'https://www.simonbedardprog.com', 'https://ficelle-mongodb.simonbedardprog.workers.dev']);
-const allowed = o => SITES.has(o) || /^http:\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?$/.test(o);
+const allowed = o => SITES.has(o) || /^http:\/\/(127\.0\.0\.1|localhost|[a-z0-9-]{1,63}\.localhost)(:\d{1,5})?$/.test(o);
 const HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 const whoOf = uri => { try { const u = new URL(uri); return { user: decodeURIComponent(u.username), db: u.pathname.slice(1) }; } catch { return { user: '', db: '' }; } };
 const who = whoOf(URI);

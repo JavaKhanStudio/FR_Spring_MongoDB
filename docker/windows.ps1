@@ -78,6 +78,26 @@ function Docker-Pret {
     }
 }
 
+# Avant .\make simple : comme docker/port-libre.sh pour le Makefile. Un
+# MongoDB installe sur le poste qui tient 27017 fait echouer compose au
+# milieu de ses lignes, et la console (8822) ne demarre jamais.
+function Port-Libre([int]$Port) {
+    $k = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $k) { return }
+    $p = (& docker ps --format '{{.Ports}}' 2>$null) -join ' '
+    if ($p -match ":$Port->") { return }
+    Write-Host ''
+    Write-Host "  Le port $Port est deja pris : un MongoDB tourne deja sur cet ordinateur."
+    Write-Host "  Le MongoDB du cours a besoin de ce port ; arretez l'autre le temps du cours,"
+    Write-Host '  dans un PowerShell ouvert en administrateur :'
+    Write-Host ''
+    Write-Host '      net stop MongoDB'
+    Write-Host ''
+    Write-Host '  puis relancez : .\make simple'
+    Write-Host ''
+    exit 1
+}
+
 # F=mongosh/01-crud.js, ou F=mongosh\01-crud.js : le conteneur veut des /.
 function Script([string]$Exemple) {
     if (-not $Reglages.F) { Write-Host "Usage : .\make $Exemple"; exit 1 }
@@ -107,6 +127,7 @@ function Cible([string]$c) {
         'aide'      { Aide }
         'simple'    {
             Docker-Pret
+            Port-Libre 27017
             Lancer @Compose --profile simple up -d
             Write-Host 'MongoDB   : mongodb://localhost:27017'
             Write-Host 'Compass   : mongodb://amiral:amiral@localhost:27017/?authSource=admin'

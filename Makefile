@@ -33,6 +33,7 @@ aide:
 	@echo "  make cluster-reinit   - departitionne, pour rejouer la demo"
 
 simple:
+	@sh docker/port-libre.sh 27017
 	$(COMPOSE) --profile simple up -d
 	@echo "MongoDB   : mongodb://localhost:27017"
 	@echo "Compass   : mongodb://amiral:amiral@localhost:27017/?authSource=admin"

@@ -80,7 +80,7 @@ function Docker-Pret {
 
 # Avant .\make simple : comme docker/port-libre.sh pour le Makefile. Un
 # MongoDB installe sur le poste qui tient 27017 fait echouer compose au
-# milieu de ses lignes, et la console (8822) ne demarre jamais.
+# milieu de ses lignes, et le mongo du cours ne demarre jamais.
 function Port-Libre([int]$Port) {
     $k = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $k) { return }

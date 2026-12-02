@@ -20,7 +20,6 @@ docker compose --profile simple up -d
 | Compte applicatif | `amiraute_app` / `amiraute` (`authSource=amiraute`) |
 | Compte lecture seule | `amiraute_lecture` / `amiraute` (`authSource=amiraute`) |
 | mongo-express | http://localhost:8081 |
-| Console de MongoDB en visuel | http://127.0.0.1:8822 (la capsule achille la trouve seule) |
 
 `make simple` (et `.\make simple`) vérifie d'abord que le port 27017 est libre
 (`docker/port-libre.sh`) : si un MongoDB installé sur l'ordinateur le tient déjà,
